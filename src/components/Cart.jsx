@@ -1,14 +1,26 @@
-import React from 'react'
 
-const Cart = () => {
+import React from "react";
+
+function Cart({ cart }) {
   return (
-    <div>
+    <div className="cart">
       <h2>Shopping Cart</h2>
-      <ul>
-        {/* TODO: Include items here in li tags with text 'ITEM.NAME is in your cart.' */}
-      </ul>
+
+      <p>Cart Total: {cart.length}</p>
+
+      {cart.length === 0 ? (
+        <p>Your cart is empty.</p>
+      ) : (
+        <ul>
+          {cart.map((product, index) => (
+            <li key={`${product.id}-${index}`}>
+              {product.name} is in your cart.
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
-  )
+  );
 }
 
-export default Cart
+export default Cart;
